@@ -1,0 +1,95 @@
+"""
+Example usage of the SeedVR2 Video Upscaler Web UI
+
+This demonstrates how to use the web interface to upscale videos and images.
+"""
+
+# To run the web UI:
+# python inference_webui.py
+
+# The UI will be available at: http://localhost:7860
+
+# Common workflows:
+
+## 1. Basic Image Upscaling
+Input Path: /path/to/your/image.jpg
+Output Format: PNG (Image Sequence)
+Resolution: 1080
+Batch Size: 5
+Model: seedvr2_ema_3b_fp16.safetensors
+
+## 2. Basic Video Upscaling
+Input Path: /path/to/your/video.mp4
+Output Format: Auto (will be MP4)
+Resolution: 720
+Batch Size: 5
+Uniform Batch Size: ✓
+Color Correction: lab
+
+## 3. High Quality Video with Temporal Consistency
+Input Path: /path/to/your/video.mp4
+Resolution: 1080
+Batch Size: 33
+Uniform Batch Size: ✓
+Temporal Overlap: 3
+Prepend Frames: 4
+Color Correction: wavelet_adaptive
+
+## 4. Streaming Mode for Long Videos
+Input Path: /path/to/your/long_video.mp4
+Resolution: 1080
+Batch Size: 33
+Chunk Size: 330
+Temporal Overlap: 3
+Video Backend: FFmpeg
+10-bit Video: ✓
+
+## 5. Multi-GPU Processing
+Input Path: /path/to/your/video.mp4
+CUDA Devices: 0,1,2
+Resolution: 1080
+Batch Size: 81
+Uniform Batch Size: ✓
+Temporal Overlap: 3
+Prepend Frames: 4
+
+## 6. Memory-Optimized for Low VRAM
+Input Path: /path/to/your/image.png
+Model: seedvr2_ema_3b-Q8_0.gguf
+Blocks to Swap: 32
+Swap I/O Components: ✓
+DiT Offload Device: cpu
+VAE Offload Device: cpu
+
+## 7. High Resolution with VAE Tiling
+Input Path: /path/to/your/video.mp4
+Resolution: 1440
+Max Resolution: 1920
+Batch Size: 31
+Uniform Batch Size: ✓
+Temporal Overlap: 3
+VAE Encode Tiling: ✓
+VAE Decode Tiling: ✓
+Encode Tile Size: 1024
+Decode Tile Size: 1024
+
+## 8. Batch Directory Processing
+Input Path: /path/to/your/media_folder/
+Output Path: /path/to/output/
+Resolution: 1080
+Max Resolution: 1920
+Batch Size: 33
+Uniform Batch Size: ✓
+Cache DiT Model: ✓
+Cache VAE Model: ✓
+DiT Offload Device: cpu
+VAE Offload Device: cpu
+
+# Tips:
+# - Always download models first using the "Download Models" button
+# - For best quality, use batch sizes that are multiples of 4+1 (1, 5, 9, 13, 17, 21, 25, 29, 33, ...)
+# - Enable uniform batch size for consistent quality across the entire video
+# - Use temporal overlap and prepend frames for smoother transitions
+# - For low VRAM systems, use smaller models and enable offloading
+# - 10-bit video reduces banding but requires FFmpeg
+# - Check the output log for processing details and any warnings
